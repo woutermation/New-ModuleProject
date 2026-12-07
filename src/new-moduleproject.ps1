@@ -139,7 +139,8 @@ function Add-Folder
         {
             try
             {
-                New-Item -ItemType Directory -Path $folderPath | Out-Null
+                New-Item -Path $folderPath -ItemType "Directory"  | Out-Null
+                New-Item -Path $folderPath -Name ".gitkeep" -ItemType "File" -Value "" | Out-Null
                 Write-Verbose -Message "[$($functionName)] - Folder [ $($folderPath) ] created"
             }
             catch
